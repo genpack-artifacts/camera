@@ -22,7 +22,7 @@
         "net-misc/croc",
         "app-misc/status-beep",
         "www-servers/nginx",
-        "net-firewall/nftables", 
+        "net-firewall/nftables",
         "media-libs/libjpeg-turbo", // so, this has to be pulled manually till then
         // srs: 公式ツリーの media-video/srs を採用 (旧 files/build.d/srs.sh を置換)。
         // ビルドは Portage 側で完結し binpkg キャッシュが効く。バイナリは /usr/bin/srs-media。
@@ -38,6 +38,7 @@
         "dev-python/ffmpeg-python",
         "dev-python/pillow",
         "dev-python/evdev",     // HID
+        "sys-apps/ripgrep",
         "dev-vcs/git",
         "net-analyzer/zabbix",
         "sys-apps/is-keyboard-plugged", // https://github.com/shimarin/is-keyboard-plugged
