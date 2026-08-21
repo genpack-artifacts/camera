@@ -6,26 +6,11 @@ cp /tmp/lateral-hoihoi/lateral_hoihoi.py /usr/bin/lateral-hoihoi
 chmod +x /usr/bin/lateral-hoihoi
 cp /tmp/lateral-hoihoi/lateral-hoihoi.conf.example /etc/lateral-hoihoi.conf
 chmod 600 /etc/lateral-hoihoi.conf
+# 共有イメージ用ベースライン(汎用除外のみ)をリポジトリからそのまま置く。
+# インスタンス固有のサービス除外は各インスタンスのデータパーティション上で
+# 同ファイルを編集してカスタマイズする(ファイル内のコメントを参照)。
 mkdir -p /etc/nftables/rules
-cat <<EOF > /etc/nftables/rules/lateral-hoihoi.nft
-# from main.nft, include "/etc/nftables/rules/lateral-hoihoi.nft"
-table inet lateral_hoihoi {
-    chain input {
-        type filter hook input priority -10; policy accept;
-        ct state established,related accept
-        iifname "lo" accept
-        tcp dport { 22 } accept
-        # ICMPv6 Neighbor/Router Discovery is required for IPv6 to work, so keep it
-        # out of the trap. Unicast NS (NUD) and NA replies arrive as unicast, so
-        # exclude these types explicitly.
-        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, nd-router-advert } accept
-        # Also pass ICMPv6 error types (PMTUD etc.) for IPv6 health; not a meaningful trap signal.
-        icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem } accept
-        fib daddr type local meta pkttype unicast \
-            log group 5 prefix "hoihoi: " snaplen 128
-    }
-}
-EOF
+cp /tmp/lateral-hoihoi/nftables.coexist.example.nft /etc/nftables/rules/lateral-hoihoi.nft
 cat <<EOF > /usr/lib/systemd/system/lateral-hoihoi.service
 [Unit]
 Description=lateral-hoihoi lateral movement trap daemon
