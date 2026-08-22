@@ -19,7 +19,7 @@
         "dev-libs/weston",
         "gui-apps/waypipe",
         "app-misc/radeontop",
-        "net-misc/croc",
+        "net-misc/magic-wormhole-rust",
         "app-misc/status-beep",
         "www-servers/nginx",
         "net-firewall/nftables",
@@ -62,7 +62,8 @@
         "media-video/mjpg-streamer": null,
         "media-video/motion": null,
         "media-video/obs-studio": null,
-        "media-video/srs": null, // ~amd64 (今月ツリー入り)
+        "media-video/srs": null,
+        "net-misc/magic-wormhole-rust": null, // replaces croc
     },
     use: {
         "media-libs/libva": "wayland",
