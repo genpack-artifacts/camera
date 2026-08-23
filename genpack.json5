@@ -40,6 +40,7 @@
         "dev-python/evdev",     // HID
         "sys-apps/ripgrep",
         "dev-vcs/git",
+        "net-dialup/picocom",
         "net-analyzer/zabbix",
         "sys-apps/is-keyboard-plugged", // https://github.com/shimarin/is-keyboard-plugged
         // object recognition
