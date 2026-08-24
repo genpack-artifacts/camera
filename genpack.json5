@@ -38,7 +38,7 @@
         "dev-python/ffmpeg-python",
         "dev-python/pillow",
         "dev-python/evdev",     // HID
-        "sys-apps/ripgrep",
+        "sys-apps/ripgrep", // ref: opencode/genpack.json5
         "dev-vcs/git",
         "net-dialup/picocom",
         "net-analyzer/zabbix",
