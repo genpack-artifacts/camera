@@ -34,6 +34,7 @@
         "media-video/obs-studio",
         "net-misc/networkmanager",
         "net-dns/doggo",
+        "net-dns/avahi",
         "dev-python/aiohttp",
         "dev-python/ffmpeg-python",
         "dev-python/pillow",
@@ -90,6 +91,9 @@
         "net-wireless/wpa_supplicant": "dbus", // networkmanager[wifi] needs this
         "net-analyzer/zabbix": "sqlite agent proxy curl snmp -postgres",
         "net-analyzer/fping": "suid",
+        "media-libs/tiff": "jpeg",
+        "dev-python/pillow": "truetype webp jpeg2k tiff",
+        "net-dns/avahi": "python",
     },
     license: {
         "sys-kernel/linux-firmware": "linux-fw-redistributable",
